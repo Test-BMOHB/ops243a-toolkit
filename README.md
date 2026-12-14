@@ -29,12 +29,14 @@ other script before running these.
 Settings changed by command live in RAM and are lost when power is removed.
 
 ```
-python scripts/reset/apply_profile.py COM3 --save   # apply, save with A!, read back with A.
-python scripts/reset/apply_profile.py COM3 --show   # read back what is in flash
+python scripts/reset/apply_profile.py COM3 --save   # apply, then save to flash with A!
+python scripts/reset/apply_profile.py COM3 --show   # print current state (`??`) -- run after a power cycle
 ```
 
-`A!` saves, `A.` reads the flash-saved settings, `AX` resets to factory
-defaults. After saving, power-cycle the radar and run `--show` to confirm.
+`A!` saves the current values to flash. `A.` does **not** just read them: it
+reloads the saved values into the running radar (and re-initializes USB).
+`AX` resets to factory defaults. After saving, power-cycle the radar and run
+`--show`: the radar boots from flash, so `??` then shows what was saved.
 
 ## Troubleshooting recipe (nothing streaming)
 

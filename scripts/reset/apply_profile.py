@@ -4,7 +4,7 @@ Usage:
     python apply_profile.py                 # apply to RAM only, port COM3
     python apply_profile.py COM5            # different port
     python apply_profile.py COM3 --save     # apply, then save to flash with A!
-    python apply_profile.py COM3 --show     # just read back the flash-saved settings (A.)
+    python apply_profile.py COM3 --show     # print the radar's current state (??); run after a power cycle
 
 RAM-only settings are lost at power-down. --save writes them to flash so they
 survive a power cycle. Close any other program using the COM port first
@@ -63,8 +63,9 @@ def main():
         ser.reset_input_buffer()
 
         if "--show" in flags:
-            print("Flash-saved settings (A.):")
-            for line in send(ser, "A.", wait=0.6):
+            # After a power cycle the radar boots from flash, so ?? shows the saved values.
+            print("Current state (??). After a power cycle this is what was saved to flash:")
+            for line in send(ser, "??", wait=0.6):
                 print(" ", line)
             return
 
@@ -80,10 +81,7 @@ def main():
         if "--save" in flags:
             print("\nSaving to flash (A!)...")
             print(" ", send(ser, "A!", wait=0.6))
-            print("Read-back of flash-saved settings (A.):")
-            for line in send(ser, "A.", wait=0.6):
-                print(" ", line)
-            print("\nPower-cycle the radar and run with --show to confirm they persisted.")
+            print("\nPower-cycle the radar, then run with --show to confirm the values persisted.")
         else:
             print("\nNot saved. Re-run with --save to keep these across power cycles.")
 
